@@ -4,6 +4,30 @@ Interface web do **PNAE Lite** (Sistema Simplificado de Gestão de Merenda Escol
 Permite selecionar um cardápio, informar a quantidade de alunos e registrar o consumo,
 exibindo o resultado dos descontos ou o alerta de falta de estoque.
 
+
+## O que este projeto demonstra
+
+Projeto de portfólio com aplicações para **Desenvolvimento Júnior** e **Suporte de Sistemas Júnior**:
+
+- **Desenvolvimento:** React/TypeScript, formulário com validação, tipos alinhados aos DTOs e consumo de API REST com `fetch`.
+- **Experiência de uso:** estados de carregamento, bloqueio de envio inválido e mensagens diferentes para falta de estoque e outros erros.
+- **Investigação de integrações:** leitura do status/corpo da API e distinção entre erro de rede, validação e regra de negócio.
+- **Documentação técnica:** configuração da URL base e instruções para executar o frontend junto ao backend.
+
+Evidências: [`App.tsx`](src/App.tsx), [`client.ts`](src/api/client.ts), [`types.ts`](src/api/types.ts) e [`Dockerfile`](Dockerfile).
+
+## Diagnóstico no ambiente local
+
+| Sintoma | Conferência sugerida |
+|---|---|
+| Lista de cardápios não carrega | Conferir se o backend responde a `GET /cardapios` e se `VITE_API_BASE_URL` aponta para ele. |
+| Erro de rede ou CORS | Conferir a origem do navegador, porta da API e configuração do backend. |
+| Aviso de estoque insuficiente | Ler ingrediente, necessário e disponível no retorno `422`; não reenviar a mesma quantidade como correção técnica. |
+| Formulário não permite envio | Conferir quantidade mínima e se já existe uma requisição em andamento. |
+| Docker usa endereço antigo | A variável Vite é aplicada no build; conferir o argumento e reconstruir a imagem após a alteração. |
+
+No painel de rede do navegador, registrar método, rota, status e mensagem retornada para reproduzir o problema. Para validar uma alteração, usar os scripts de lint/build e conferir manualmente os fluxos de sucesso e erro descritos acima.
+
 ## Stack
 
 - **React 19** + **TypeScript**
