@@ -7,7 +7,7 @@ exibindo o resultado dos descontos ou o alerta de falta de estoque.
 
 ## O que este projeto demonstra
 
-Projeto de portfólio com aplicações para **Desenvolvimento Júnior** e **Suporte de Sistemas Júnior**:
+Projeto de portfólio com aplicações para **Desenvolvimento Fullstack** e **Suporte de Sistemas Júnior**:
 
 - **Desenvolvimento:** React/TypeScript, formulário com validação, tipos alinhados aos DTOs e consumo de API REST com `fetch`.
 - **Experiência de uso:** estados de carregamento, bloqueio de envio inválido e mensagens diferentes para falta de estoque e outros erros.
